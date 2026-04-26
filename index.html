@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday ❤️</title>
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+        height: 100vh;
+        background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    /* Floating hearts */
+    .heart {
+        position: absolute;
+        width: 20px;
+        height: 20px;
+        background: red;
+        transform: rotate(45deg);
+        animation: float 8s linear infinite;
+        opacity: 0.6;
+    }
+
+    .heart::before,
+    .heart::after {
+        content: '';
+        position: absolute;
+        width: 20px;
+        height: 20px;
+        background: red;
+        border-radius: 50%;
+    }
+
+    .heart::before {
+        top: -10px;
+        left: 0;
+    }
+
+    .heart::after {
+        left: -10px;
+        top: 0;
+    }
+
+    @keyframes float {
+        0% { transform: translateY(100vh) rotate(45deg); opacity: 0; }
+        50% { opacity: 0.7; }
+        100% { transform: translateY(-10vh) rotate(45deg); opacity: 0; }
+    }
+
+    /* Card */
+    .card {
+        background: rgba(255,255,255,0.2);
+        backdrop-filter: blur(15px);
+        padding: 30px;
+        border-radius: 20px;
+        width: 90%;
+        max-width: 600px;
+        text-align: center;
+        color: #fff;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        cursor: pointer;
+        transition: 0.5s;
+    }
+
+    .card:hover {
+        transform: scale(1.03);
+    }
+
+    .title {
+        font-size: 28px;
+        margin-bottom: 10px;
+    }
+
+    .tap {
+        opacity: 0.8;
+        font-size: 14px;
+        animation: blink 1.5s infinite;
+    }
+
+    @keyframes blink {
+        50% { opacity: 0.3; }
+    }
+
+    .letter {
+        margin-top: 20px;
+        display: none;
+        text-align: left;
+        line-height: 1.6;
+        animation: fadeIn 2s ease forwards;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="card" onclick="showLetter()">
+    <div class="title">Happy Birthday ❤️</div>
+    <div class="tap">Tap anywhere to open your letter</div>
+
+    <div class="letter" id="letter">
+        <p><b>Happy Birthday, my special person ❤️</b></p><br>
+
+        <p>I don’t even know where to start, because you truly mean so much to me. From the moment you came into my life, everything just felt better. You make my days brighter without even trying, and I’m really grateful to have you.</p><br>
+
+        <p>One thing I love the most about us is all the memories we’ve made together. From our time in Mysore to all the fun at Wonderla and Play Arena—every moment with you is something I’ll never forget. It’s not just the places, it’s you who makes everything so special. Even the simplest moments feel amazing when I’m with you.</p><br>
+
+        <p>On your birthday, I just want you to know how important you are to me. You’re not just someone I care about—you’re someone who makes me smile without a reason, someone I think about all the time.</p><br>
+
+        <p>I hope this year brings you everything you deserve—happiness, love, success, and endless smiles. And I really hope we create even more beautiful memories together.</p><br>
+
+        <p>Thank you for being you. Stay the same, always.</p><br>
+
+        <p><b>Happy Birthday once again, Sarah 🎂💖</b></p>
+    </div>
+</div>
+
+<script>
+function showLetter() {
+    document.querySelector(".tap").style.display = "none";
+    document.getElementById("letter").style.display = "block";
+}
+
+/* Generate floating hearts */
+for (let i = 0; i < 25; i++) {
+    let heart = document.createElement("div");
+    heart.className = "heart";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (5 + Math.random() * 5) + "s";
+    heart.style.opacity = Math.random();
+    document.body.appendChild(heart);
+}
+</script>
+
+</body>
+</html>
